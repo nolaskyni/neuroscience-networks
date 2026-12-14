@@ -22,29 +22,24 @@ Choose the mode by what the work is about:
   that affect the scientific meaning of the results and must be able to explain
   what the code computes, why the method fits, and what evidence shows that it
   works.
-- **Scaffolding**: Use collaborative coding for the project setup around the
-  network code, as the "Scaffolding" section lists. You write this work, and the
-  person reviews it.
+- **Scaffolding**. Implement routine project setup within the requested scope
+  and leave the changes for user review. Use collaborative coding only on
+  request.
 
-When work doesn't clearly belong to one mode, use scientific coding and ask the
-user which mode applies. Don't change these modes unless the user explicitly
-requests that policy change.
+If a setup change affects scientific behavior, apply the scientific rules to
+that part. Don't change these modes unless the user explicitly requests that
+policy change.
 
 ## Scientific coding
 
-For network code, use the
-[`scientific-coding`](https://github.com/nolaskyni/science-stack/blob/main/skills/scientific-coding/SKILL.md)
-skill and read its full instructions before starting. Use an installed copy when
-available; otherwise, read the linked source. If neither is accessible, tell the
-user and follow the "Fallback practices" section.
+Use `scientific-coding` for changes that encode a scientific method. If it is
+unavailable, follow the "Fallback practices" section. Implement settled methods
+directly. You can recommend an analysis choice and show its consequences.
+Confirm open choices that affect the result before proceeding with that part.
+Give the user the first attempt at hypotheses, design, critical appraisal, and
+interpretation.
 
 ## Scaffolding
-
-For scaffolding, use the
-[`collaborative-coding`](https://github.com/nolaskyni/skills/blob/main/skills/programming/collaborative-coding/SKILL.md)
-skill and read its full instructions before starting. Use an installed copy when
-available; otherwise, read the linked source. If neither is accessible, tell the
-user before proceeding.
 
 Scaffolding includes the following work:
 
@@ -84,32 +79,24 @@ Report what you ran, what you observed, and which claims remain unverified.
 
 ## Plans
 
-Propose a plan or a change to a plan in chat. After the user agrees to a
-decision, record it in the relevant plan. Mark proposals that the user hasn't
-confirmed as open questions, not as decisions. A change in the code doesn't
-establish a design decision unless the user confirms it.
-
-For work that spans sessions, or when another agent needs a handoff, you can
-create or update a plan in the project's existing planning directory. If the
-project has no such convention, use `plans/<descriptive-topic>.md`. Keep it to
-requirements, boundaries, user decisions, milestones, completed work, checks and
-their results, what remains unverified, and the next step. Tell the user which
-plan file you created or updated. Don't create a plan for a short task that can
-finish in the current conversation.
+Write a plan only on request or when work spans sessions. Use the existing
+planning directory or `plans/`. Keep confirmed decisions separate from open
+questions. Record relevant checks, limits, and the next action.
 
 ## Fallback practices
 
 If `scientific-coding` is unavailable, follow these practices for network code:
 
-- Before implementing, agree with the user on the scientific question, the
-  inputs, the steps, the assumptions that could change the result, and the check
-  that would show the code follows the method.
+- Use the agreed question, inputs, assumptions, and method. Clarify only
+  unresolved choices that affect the result.
 - Settle decisions that affect the scientific meaning of the results with the
   user before implementing the work that depends on them. Explain how each
   option would change the output, and recommend one when the evidence supports
   it.
-- Set expected results independently of the implementation, using a hand-worked
-  case, a trusted reference, or a property the method must satisfy.
+- Save and run a test through the production path. Derive its expected result
+  from a hand calculation, trusted reference, or property. Show the assertion
+  failing on the original bug or a plausible fault in a disposable copy and
+  passing on the final code. Run the relevant existing tests and report gaps.
 - At handoff, connect the implemented behavior to the scientific question, and
   state the assumptions and limitations that matter for interpreting the
   results.
