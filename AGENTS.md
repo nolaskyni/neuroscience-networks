@@ -59,7 +59,7 @@ Scaffolding includes the following work:
 - Commits that the user asks for. Follow
   [`commit-message-guidelines`](https://github.com/nolaskyni/skills/blob/main/skills/programming/commit-message-guidelines/SKILL.md)
   for the message, stage only the changes that the user asked to commit, and
-  report which files the commit includes. Don't add agent co-author trailers.
+  report which files the commit includes.
 
 Neither mode authorizes commits that the user didn't ask for, pushes, or changes
 to existing commits, such as amending or rebasing.
